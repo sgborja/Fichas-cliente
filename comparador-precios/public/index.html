@@ -21,6 +21,18 @@ td input{width:100%}input.q{width:70px}button{cursor:pointer}button.p{background
 .ops{margin-top:6px;border:1px solid var(--bd);border-radius:8px;padding:4px;background:var(--bg);min-width:200px}
 .ops button{display:block;width:100%;text-align:left;font-size:12px;margin:2px 0;padding:4px 6px}.ops button.on{border-color:var(--acc)}
 .tachado{text-decoration:line-through;opacity:.6}td.excl{background:rgba(128,128,128,.10)}
+@media screen and (max-width:720px){
+ .wrap{overflow-x:visible}
+ #t,#t tbody{display:block;min-width:0;width:100%}#t thead{display:none}
+ #t tbody tr{display:grid;grid-template-columns:1fr 84px;gap:0 8px;border:1px solid var(--bd);border-radius:10px;padding:10px;margin:0 0 12px;background:var(--card)}
+ #t td{display:block;border:0;padding:4px 0;min-width:0}
+ #t td:nth-child(1){grid-column:1}#t td:nth-child(2){grid-column:2}
+ #t td[data-label]{grid-column:1/-1;position:relative;padding:8px 0 8px 104px;border-top:1px dashed var(--bd);min-height:34px}
+ #t td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:8px;width:96px;font-weight:700;font-size:12px;color:var(--mut)}
+ #t td:last-child{grid-column:1/-1;text-align:right;border-top:1px dashed var(--bd);padding-top:8px}
+ #t .sub{max-width:none}#t .ops{min-width:0}#t .lnk{display:inline-block;margin:6px 14px 0 0;padding:4px 0;font-size:13px}
+ #t td input.nm{font-size:16px}.row>label,.row>button{max-width:100%}
+}
 #cabImp{display:none}.its{margin:4px 0 0;padding-left:18px;columns:2;column-gap:24px}.its li{margin:1px 0;break-inside:avoid}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#000;padding:0;font-size:13px}#ctrl,#add,.lnk,.ops,#modo,td button,.noprint,dialog,h1{display:none!important}.card{border:0;padding:0;background:#fff}input{border:0;padding:0;background:none;color:#000}#cabImp{display:block;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:6px}#cabImp h2{margin:0;font-size:20px}body[data-print=lista] .card:not(#analisis){display:none!important}body[data-print=tabla] #analisis{display:none!important}body[data-print=lista] .its{columns:1;list-style:none;padding-left:4px}body[data-print=lista] .its li{margin:5px 0;font-size:15px}body[data-print=lista] .its li::before{content:'\2610\00a0\00a0'}body[data-print=lista] .pl{list-style:none;padding:0;margin:0}body[data-print=lista] .pl>li{break-inside:avoid;margin:14px 0 0;border-top:1px solid #999;padding-top:8px}body[data-print=lista] .pl>li:first-child{border-top:0}body[data-print=tabla] .sub{font-size:9px;max-width:none}body[data-print=tabla] th,body[data-print=tabla] td{padding:3px 5px}body[data-print=tabla] .c{padding:1px 4px}body[data-print=tabla] tr{break-inside:avoid}body[data-print=tabla] #ts{margin:0 0 4px}body[data-print=lista] .plan{font-size:18px}table{min-width:0}th,td{padding:4px 6px}}
 dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;width:min(560px,92vw);padding:16px}
@@ -174,7 +186,7 @@ function render(){
     const r=rs[i], precios={};
     if(r.hay) for(const t of st){precios[t.id]=precioDe(r.tiendas[t.id])}
     const col=r.hay?Analisis.colorFila(precios,st.map(t=>t.id),+$('#tol').value):{};
-    return `<tr><td><input class="nm" title="Clic para editar el producto" data-i="${i}" data-k="nombre" value="${esc(f.nombre)}"></td><td><input class="q" type="number" min="1" data-i="${i}" data-k="qty" value="${f.qty||1}"></td>${st.map(t=>r.hay?celda(i,t,r,col):'<td class="mut">sin buscar</td>').join('')}<td class="noprint"><button data-del="${i}" title="Quitar de la lista">✕</button></td></tr>`}).join('');
+    return `<tr><td><input class="nm" title="Clic para editar el producto" data-i="${i}" data-k="nombre" value="${esc(f.nombre)}"></td><td><input class="q" type="number" min="1" data-i="${i}" data-k="qty" value="${f.qty||1}"></td>${st.map(t=>(r.hay?celda(i,t,r,col):'<td class="mut">sin buscar</td>').replace('<td ','<td data-label="'+esc(t.nombre)+'" ')).join('')}<td class="noprint"><button data-del="${i}" title="Quitar de la lista">✕</button></td></tr>`}).join('');
   botones();
 }
 $('#t').addEventListener('input',e=>{const i=e.target.dataset.i; if(i==null||e.target.dataset.qtxt!=null) return;
